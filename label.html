@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bottle label print</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Montserrat',system-ui,sans-serif;color:#0A2533;background:#F4F4F4;line-height:1.5;font-size:16px}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3{font-family:'Mochiy Pop One',sans-serif;font-weight:400;margin:0}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #0A2533;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;padding:12px 24px;min-height:48px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn-ink{background:#0A2533;color:#fff}
+.btn-line{background:transparent;color:#0A2533;border-color:#0A2533}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+body{background:#fff}
+.noprint{display:none !important}
+.printzone{box-shadow:none !important;padding:0 !important;background:#fff !important}
+}
+</style>
+<link rel="stylesheet" href="responsive.css">
+</helmet>
+
+<div id="top">
+<section class="noprint" style="background:radial-gradient(circle at 80% 25%,#1D4661 0%,#132A3A 55%,#0B1924 100%);color:#fff;padding:36px 0 72px">
+  <div class="wrap">
+    <a href="index.html" style="font-weight:600;text-decoration:none;color:#8EE6FA">&#8592; Butterfly Labs</a>
+    <h1 style="font-size:40px;line-height:1.2;margin-top:18px;color:#fff">Bottle label</h1>
+    <p style="font-size:19px;margin:10px 0 0;max-width:640px;color:#D5E1EA">Fill in the patient details from the prescription. The label updates as you type and prints on its own.</p>
+    <div style="display:inline-block;margin-top:14px;background:#F9F871;color:#0A2533;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:600">Internal tool. Keep this page behind a staff login on the live site.</div>
+  </div>
+</section>
+
+<section style="margin-top:-36px;padding-bottom:80px">
+  <div class="wrap grid">
+    <form class="noprint" novalidate onSubmit="{{ noSubmit }}" style="background:#fff;border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(10,37,51,.12)">
+      <h2 style="font-size:24px">Patient details</h2>
+      <div style="display:grid;gap:14px;margin-top:16px">
+        <sc-for list="{{ inputs }}" as="f" hint-placeholder-count="6">
+          <div>
+            <label for="{{ f.id }}" style="display:block;font-size:16px;font-weight:600;margin-bottom:6px">{{ f.label }}</label>
+            <input id="{{ f.id }}" type="{{ f.type }}" value="{{ f.value }}" placeholder="{{ f.ph }}" onInput="{{ f.onInput }}" style="width:100%;font-size:17px;padding:12px 14px;min-height:48px;border-radius:12px;background:#fff;color:#0A2533;border:2px solid #94A3B8">
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:15px;color:#475569;margin-top:12px">Use-before is set 21 days after the date of preparation.</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+        <button type="button" class="btn btn-ink" onClick="{{ print }}">Print label</button>
+        <button type="button" class="btn btn-line" onClick="{{ clear }}">Clear</button>
+      </div>
+      <div style="font-size:14px;color:#475569;margin-top:10px">If printing is blocked in this preview, open the page in its own tab first.</div>
+    </form>
+
+    <div class="printzone" style="background:#fff;border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(10,37,51,.12);display:flex;justify-content:center">
+      <div style="width:100%;max-width:520px;border:2px solid #0A2533;border-radius:10px;padding:18px 20px;background:#fff;color:#000">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #0A2533;padding-bottom:10px">
+          <img src="assets/logo.png" alt="Butterfly Labs logo" style="height:56px;width:auto">
+          <div style="text-align:right;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:15px;line-height:1.25">Compounded<br>folinic acid</div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:16px">
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+            <span style="font-weight:600">{{ r.k }}</span><span style="border-bottom:1px dotted #0A2533;min-height:22px">{{ r.v }}</span>
+          </sc-for>
+        </div>
+        <div style="margin-top:12px;font-size:14px;line-height:1.45">
+          Prepared, compounded and supplied by:<br><strong>Bombay Autism Services Pvt. Ltd.</strong><br>
+          &#8478; Customer care: {{ care }} &nbsp;|&nbsp; butterflylearnings.com
+        </div>
+        <div style="margin-top:12px;border:2px solid #0A2533;padding:10px 12px;text-align:center">
+          <div style="font-weight:700;font-size:15px;letter-spacing:.03em">PATIENT-SPECIFIC PREPARATION</div>
+          <div style="font-weight:800;font-size:19px;letter-spacing:.03em;margin-top:2px">NOT FOR RETAIL SALE</div>
+          <div style="font-size:13.5px;margin-top:4px;line-height:1.4">Prepared against an individual patient's prescription, based on body weight and clinical requirement.</div>
+          <div style="font-weight:700;font-size:14px;margin-top:6px">FOR THE NAMED PATIENT ONLY. NOT FOR RESALE OR TRANSFER.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<a href="#top" aria-label="Back to top" class="noprint" style="position:fixed;right:24px;bottom:24px;z-index:40;width:52px;height:52px;border-radius:50%;background:#00B9E3;color:#0A2533;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:26px;font-weight:700;line-height:1;box-shadow:0 8px 24px rgba(10,37,51,.35);border:2px solid #0A2533">&#8593;</a>
+</div>
+</x-dc>
+<script data-dc-script>
+window.__dcComponent = (function () {
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const today = new Date();
+    const iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    this.state = { name: '', weight: '', dose: '', prep: iso, batch: '', care: '' };
+  }
+  fmt(iso) {
+    if (!iso) return '';
+    const p = iso.split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : '';
+  }
+  renderVals() {
+    const s = this.state, set = (p) => this.setState(p);
+    let useBefore = '';
+    if (s.prep) {
+      const d = new Date(s.prep + 'T00:00:00');
+      if (!isNaN(d.getTime())) {
+        d.setDate(d.getDate() + 21);
+        useBefore = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+      }
+    }
+    const def = [['name', 'l-name', 'Patient name', 'text', 'e.g. Aarav Sharma'], ['weight', 'l-weight', 'Body weight (kg)', 'text', 'e.g. 16.5'], ['dose', 'l-dose', 'Dose', 'text', 'As prescribed'],
+      ['prep', 'l-prep', 'Date of preparation', 'date', ''], ['batch', 'l-batch', 'Batch / compounding no.', 'text', ''], ['care', 'l-care', 'Customer care number', 'tel', '[CARE NO]']];
+    return {
+      noSubmit: (e) => e.preventDefault(),
+      inputs: def.map((d) => ({ id: d[1], label: d[2], type: d[3], ph: d[4], value: s[d[0]], onInput: (e) => set({ [d[0]]: e.target.value }) })),
+      rows: [
+        { k: 'Patient name:', v: s.name }, { k: 'Body weight:', v: s.weight ? s.weight + ' kg' : '' }, { k: 'Dose:', v: s.dose },
+        { k: 'Date of preparation:', v: this.fmt(s.prep) }, { k: 'Use before:', v: useBefore }, { k: 'Batch / compounding no.:', v: s.batch }
+      ],
+      care: s.care || '[CARE NO]',
+      print: () => { try { window.print(); } catch (e) {} },
+      clear: () => { const t = new Date(); const iso = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); set({ name: '', weight: '', dose: '', prep: iso, batch: '', care: '' }); }
+    };
+  }
+}
+
+return Component;
+})();
+</script>
+<script>window.addEventListener('load',function(){if(!window.DCLogic||!document.getElementById('dc-root')){document.body.insertAdjacentHTML('afterbegin','<div style="font:16px/1.5 sans-serif;padding:24px;background:#fee;color:#900">This page could not start. Make sure support.js and the assets folder are in the same folder as this file, and that you opened the file after unzipping.</div>');}});</script>
+</body>
+</html>
